@@ -1,0 +1,9 @@
+flask
+numpy
+opencv-python
+tensorflow
+scikit-learn
+joblib
+imutils
+werkzeug
+Pillow

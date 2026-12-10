@@ -1,0 +1,199 @@
+<!-- 
+ CODE BEFORW ADDING GRADCAM
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pneumonia Result — HealthCure</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+
+  <style>
+    :root {
+      --accent: #7bd88f;          /* change to match your style.css accent */
+      --bar-bg: rgba(0, 0, 0, 0.7);
+      --head-bg: rgba(253, 252, 252, 0.85);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: url('/static/result.png') center / cover no-repeat fixed;
+      font-family: 'Source Sans 3', sans-serif;
+    }
+
+    /* Title strip */
+    .result-title {
+      width: min(900px, 92%);
+      margin: 70px auto 0;
+      padding: 14px 0;
+      text-align: center;
+      background: var(--head-bg);
+      color: #0f0f0f;
+      border-radius: 15px 15px 0 0;
+    }
+    .result-title h1 {
+      margin: 0;
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: 42px;
+    }
+
+    /* Transparent results bar */
+    .result-bar {
+      width: min(900px, 92%);
+      margin: 0 auto 40px;
+      padding: 30px 50px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      background: var(--bar-bg);
+      color: #fff;
+      border-radius: 0 0 15px 15px;
+    }
+    .result-bar img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .details { flex: 1; min-width: 240px; }
+    .details p {
+      margin: 8px 0;
+      font-size: 20px;
+      font-weight: 400;
+    }
+    .details p b { font-weight: 600; color: var(--accent); }
+
+    .verdict {
+      margin-top: 18px;
+      font-family: 'Instrument Serif', serif;
+      font-size: 34px;
+      font-style: italic;
+    }
+    .verdict.positive { color: #ff7b7b; }
+    .verdict.negative { color: #7bd88f; }
+
+    .note { font-size: 14px !important; opacity: .7; margin-top: 18px !important; }
+
+    .btn-back {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 22px;
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="result-title">
+    <h1>Pneumonia Test Results</h1>
+  </div>
+
+  <div class="result-bar">
+    <img src="/static/uploads/{{ filename }}" alt="Uploaded chest scan">
+
+    <div class="details">
+      <p><b>First Name:</b> {{ fn }}</p>
+      <p><b>Last Name:</b> {{ ln }}</p>
+      <p><b>Age:</b> {{ age }}</p>
+      <p><b>Gender:</b> {{ gender }}</p>
+
+      {% if r == 1 %}
+        <div class="verdict positive">Result: Positive</div>
+      {% else %}
+        <div class="verdict negative">Result: Negative</div>
+      {% endif %}
+
+      {% if cam %}
+        <div style="width:min(900px,92%);margin:0 auto 24px;padding:20px 28px;background:rgba(0,0,0,.7);color:#fff;border-radius:15px;">
+        <p style="margin:0 0 10px;font-family:'Instrument Serif',serif;font-size:28px;">Where the model looked</p>
+        <img src="/static/uploads/{{ cam }}" alt="Grad-CAM overlay" style="width:100%;max-width:420px;border-radius:10px;">
+        <p style="margin:14px 0 0;font-size:17px;line-height:1.45;">{{ note }}</p>
+        </div>
+        {% endif %}
+
+      <p class="note">Academic demonstration only. Not a medical diagnosis.</p>
+      <a class="btn-back" href="/pneumonia">Back</a>
+    </div>
+  </div>
+</body>
+</html> -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pneumonia Result — HealthCure</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    body { margin: 0; min-height: 100vh; background: url('/static/result.png') center / cover no-repeat fixed; font-family: 'Source Sans 3', sans-serif; }
+    .result-title, .cam-box { width: min(900px, 92%); margin-left: auto; margin-right: auto; }
+    .result-title { margin-top: 70px; padding: 14px 0; text-align: center; background: rgba(253,252,252,0.85); color: #0f0f0f; border-radius: 15px 15px 0 0; }
+    .result-title h1 { margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 42px; }
+    .result-bar { width: min(900px, 92%); margin: 0 auto; padding: 30px 50px; box-sizing: border-box; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; background: rgba(0,0,0,0.7); color: #fff; border-radius: 0 0 15px 15px; }
+    .result-bar img { width: 250px; height: 250px; object-fit: cover; border-radius: 10px; }
+    .details { flex: 1; min-width: 240px; }
+    .details p { margin: 8px 0; font-size: 20px; }
+    .details p b { font-weight: 600; color: #7bd88f; }
+    .verdict { margin-top: 18px; font-family: 'Instrument Serif', serif; font-size: 34px; font-style: italic; }
+    .verdict.positive { color: #ff7b7b; }
+    .verdict.negative { color: #7bd88f; }
+    .note { font-size: 14px !important; opacity: .7; margin-top: 18px !important; }
+    .btn-back { display: inline-block; margin-top: 10px; padding: 10px 22px; background: #7bd88f; color: #111; font-weight: 700; text-decoration: none; border-radius: 8px; }
+    .cam-box { margin-top: 18px; margin-bottom: 40px; padding: 24px 28px; background: rgba(0,0,0,0.7); color: #fff; border-radius: 15px; }
+    .cam-box h2 { margin: 0 0 12px; font-family: 'Instrument Serif', serif; font-size: 32px; color: #fff; }
+    .cam-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .cam-row img { width: 280px; height: 280px; object-fit: cover; border-radius: 10px; }
+    .side { flex: 1; min-width: 220px; }
+    .side p { margin: 0 0 8px; font-size: 18px; }
+    .fine { font-size: 13px !important; opacity: .7; }
+    .advice { margin-top: 16px; font-size: 17px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="result-title"><h1>Pneumonia Test Results</h1></div>
+  <div class="result-bar">
+    <img src="/static/uploads/{{ filename }}" alt="Uploaded chest scan">
+    <div class="details">
+      <p><b>First Name:</b> {{ fn }}</p>
+      <p><b>Last Name:</b> {{ ln }}</p>
+      <p><b>Age:</b> {{ age }}</p>
+      <p><b>Gender:</b> {{ gender }}</p>
+      {% if r == 1 %}
+        <div class="verdict positive">Result: Pneumonia Positive</div>
+      {% else %}
+        <div class="verdict negative">Result: No Pneumonia</div>
+      {% endif %}
+      <p class="note">Academic demonstration only. Not a medical diagnosis.</p>
+      <a class="btn-back" href="/pneumonia">Back</a>
+    </div>
+  </div>
+  <div class="cam-box">
+    <h2>Where the model looked</h2>
+    <div class="cam-row">
+      <div>
+        {% if cam %}
+          <img src="/static/uploads/{{ cam }}" alt="Focused map">
+        {% else %}
+          <p>Heatmap could not be drawn for this scan. The class result above is still valid.</p>
+        {% endif %}
+      </div>
+      <div class="side">
+        <p><b>Side of the finding</b></p>
+        <p>{{ side }}</p>
+        <p class="fine">Left and right mean the left and right halves of this picture, not a clinical side-of-body report.</p>
+      </div>
+    </div>
+    <p class="advice">{{ note }}</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heart Disease — HealthCure</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+
+  <style>
+    /* Heart disease background image */
+    body {
+      background: url('/static/hd.png') center / cover no-repeat fixed;
+    }
+    .hint { font-size: 13px; opacity: .7; margin: 4px 0 0; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Health<span>Cure</span></a>
+    <nav class="nav">
+      <a href="/diabetes">Diabetes</a>
+      <a href="/breastcancer">Breast Cancer</a>
+      <a href="/heartdisease">Heart Disease</a>
+      <a href="/pneumonia">Pneumonia</a>
+      <a href="/covid">Covid</a>
+      <a href="/braintumor">Brain Tumor</a>
+    </nav>
+  </header>
+
+  <section class="screen">
+    <div class="inner panel">
+      <p class="tag">Numerical data</p>
+      <h2>Heart Disease Detection</h2>
+      <p class="lead">Enter values for prediction</p>
+
+      <form class="glass" action="/resulth" method="POST">
+        <div class="row">
+          <div><label>First name</label><input type="text" name="firstname" required></div>
+          <div><label>Last name</label><input type="text" name="lastname" required></div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Phone no.</label>
+            <input type="number" name="phone" required>
+            <p class="hint">* Include your area code</p>
+          </div>
+          <div><label>Email</label><input type="email" name="email" required></div>
+        </div>
+
+        <div class="row">
+          <div><label>Gender</label>
+            <select name="gender" required>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div><label>Age</label><input type="number" name="age" required></div>
+        </div>
+
+        <div class="row">
+          <div><label>Old peak</label><input type="number" step="any" name="op" required></div>
+          <div><label>Max. heart rate achieved</label><input type="number" step="any" name="mhra" required></div>
+        </div>
+
+        <div class="row">
+          <div><label>Exercise induces angina</label>
+            <select name="eia" required>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </div>
+          <div><label>No. of major vessels</label>
+            <select name="nmv" required>
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div><label>Type of chest pain</label>
+            <select name="tcp" required>
+              <option value="0">Typical angina</option>
+              <option value="1">Atypical angina</option>
+              <option value="2">Non-anginal pain</option>
+              <option value="3">Asymptomatic</option>
+            </select>
+          </div>
+          <div><label>Thal</label>
+            <select name="thal" required>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn full" type="submit">Predict</button>
+      </form>
+    </div>
+  </section>
+</body>
+</html>

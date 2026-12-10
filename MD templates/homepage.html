@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealthCure</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Health<span>Cure</span></a>
+    <nav class="nav">
+      <a href="/diabetes">Diabetes</a>
+      <a href="/breastcancer">Breast Cancer</a>
+      <a href="/heartdisease">Heart Disease</a>
+      <a href="/pneumonia">Pneumonia</a>
+      <a href="/covid">Covid</a>
+      <a href="/braintumor">Brain Tumor</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="screen">
+    <div class="inner hero-grid">
+      <div>
+        <p class="tag">All in one medical Solution</p>
+        <h1>HealthCure</h1>
+        <p class="lead">
+          A multi-modal AI framework for multi-disease prediction and healthcare decision support
+        </p>
+        <button class="btn" type="button" onclick="document.getElementById('test').scrollIntoView({behavior:'smooth'})">
+          Start a test
+        </button>
+      </div>
+      <img class="figure" src="/static/body.png" alt="Health figure">
+    </div>
+  </section>
+
+  <!-- Test a condition -->
+  <section class="screen" id="test">
+    <div class="inner">
+      <h2>Test a condition</h2>
+      <p class="lead">Pick a condition, enter the values or upload a scan, then review the screening sheet.</p>
+
+      <div class="glass">
+        <label for="disease">Disease</label>
+        <select id="disease">
+          <option value="">Choose a disease</option>
+          <option value="/diabetes">Diabetes </option>
+          <option value="/breastcancer">Breast Cancer </option>
+          <option value="/heartdisease">Heart Disease </option>
+          <option value="/pneumonia">Pneumonia </option>
+          <option value="/covid">Covid-19 </option>
+          <option value="/braintumor">Brain Tumor </option>
+        </select>
+        <button class="btn full" type="button" onclick="goDisease()">Open screening page</button>
+
+        <div class="disease-grid">
+          <a class="disease-card" href="/diabetes"><div class="kind">Numerical data</div><div class="name">Diabetes</div></a>
+          <a class="disease-card" href="/breastcancer"><div class="kind">Numerical data</div><div class="name">Breast Cancer</div></a>
+          <a class="disease-card" href="/heartdisease"><div class="kind">Numerical data</div><div class="name">Heart Disease</div></a>
+          <a class="disease-card" href="/pneumonia"><div class="kind">Image testing</div><div class="name">Pneumonia</div></a>
+          <a class="disease-card" href="/covid"><div class="kind">Image testing</div><div class="name">Covid-19</div></a>
+          <a class="disease-card" href="/braintumor"><div class="kind">Image testing</div><div class="name">Brain Tumor</div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project structure -->
+    <!-- Project structure -->
+  <section class="screen">
+    <div class="inner">
+      <p class="tag">Under the hood</p>
+      <h2>Built on real machine learning</h2>
+      <p class="lead">HealthCure combines classical machine learning and deep learning. Each condition gets the model type that suits its data: ensembles for clinical numbers, convolutional networks for medical images.</p>
+      <div class="structure">
+        <div class="box">
+          <div class="n">01</div>
+          <h3>Smart intake</h3>
+          <p>Clinical values or scans go through the same preprocessing used in training. Features are ordered, scaled and validated, and images are resized and normalised, so the model sees exactly what it learned from.</p>
+        </div>
+        <div class="box">
+          <div class="n">02</div>
+          <h3>Random Forest ensembles</h3>
+          <p>For diabetes, heart disease and breast cancer, hundreds of decision trees vote together. Bagging and feature randomness make the predictions more stable and less prone to overfitting than a single model.</p>
+        </div>
+        <div class="box">
+          <div class="n">03</div>
+          <h3>Deep vision networks</h3>
+          <p>Custom CNNs learn visual patterns in chest scans for pneumonia and Covid-19. For brain MRI, VGG16 transfer learning reuses features learned from millions of images and fine-tunes them for tumour detection.</p>
+        </div>
+        <div class="box">
+          <div class="n">04</div>
+          <h3>Clear results</h3>
+          <p>One Flask pipeline serves every model and returns a clean, readable result in seconds, with a screening disclaimer because this is decision support, not a diagnosis.</p>
+        </div>
+      </div>
+      <p class="footer-note">Made by team 23PB19 · Thank you</p>
+    </div>
+  </section>
+
+  <script>
+    function goDisease() {
+      const v = document.getElementById('disease').value;
+      if (v) window.location.href = v;
+    }
+  </script>
+</body>
+</html>

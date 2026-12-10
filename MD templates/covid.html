@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Covid-19 — HealthCure</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+
+  <style>
+    /* Covid background image */
+    body {
+      background: url('/static/cw.png') center / cover no-repeat fixed;
+    }
+    /* File input styled to match the other inputs */
+    .glass input[type="file"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      color: inherit;
+    }
+    .hint { font-size: 13px; opacity: .7; margin: 4px 0 0; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Health<span>Cure</span></a>
+    <nav class="nav">
+      <a href="/diabetes">Diabetes</a>
+      <a href="/breastcancer">Breast Cancer</a>
+      <a href="/heartdisease">Heart Disease</a>
+      <a href="/pneumonia">Pneumonia</a>
+      <a href="/covid">Covid</a>
+      <a href="/braintumor">Brain Tumor</a>
+    </nav>
+  </header>
+
+  <section class="screen">
+    <div class="inner panel">
+      <p class="tag">Chest scan</p>
+      <h2>Covid-19 Detection</h2>
+      <p class="lead">Enter your details and upload your chest scan</p>
+
+      <form class="glass" action="/resultc" method="POST" enctype="multipart/form-data">
+        <div class="row">
+          <div><label>First name</label><input type="text" name="firstname" required></div>
+          <div><label>Last name</label><input type="text" name="lastname" required></div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Phone no.</label>
+            <input type="number" name="phone" required>
+            <p class="hint">* Include your area code</p>
+          </div>
+          <div><label>Email</label><input type="email" name="email" required></div>
+        </div>
+
+        <div class="row">
+          <div><label>Gender</label>
+            <select name="gender" required>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div><label>Age</label><input type="number" name="age" required></div>
+        </div>
+
+        <label>Upload your chest scan</label>
+        <input type="file" name="file" id="file" accept="image/*" required>
+
+        <button class="btn full" type="submit">Predict</button>
+      </form>
+    </div>
+  </section>
+</body>
+</html>

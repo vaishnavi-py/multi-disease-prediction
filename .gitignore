@@ -1,0 +1,39 @@
+# Virtual environment
+venv/
+.env/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Uploaded test images (do not push user scans)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Secrets / local config
+.env
+*.log
+
+# Large archives
+*.zip
+*.rar
+*.7z
+
+# Model training data (keep out of GitHub)
+datasets/
+data/
+train/
+test/
+val/
